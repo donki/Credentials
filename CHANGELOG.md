@@ -2,7 +2,33 @@
 
 Todas las versiones siguen el esquema de fecha `AAAA.MM.DD.NN` (constitución 11).
 
-## Sin publicar
+## 2026.12.01.00 — Aviso al copiar, también en Windows; Chrome retirado
+
+`versionCode`: 2026120100 · Windows `2026.12.1.0` · extensión `2026.12.1.0`
+
+- **Cada botón de copiar avisa de qué ha copiado** y, si es algo sensible y el portapapeles se vacía
+  solo (Ajustes › Vaciar el portapapeles a los…), de cuándo se borra: «Contraseña copiada · se
+  borrará en 30 s», «Usuario copiado» (el usuario no se borra). Vale para todos: usuario, contraseña
+  y código de la lista; usuario, contraseña, código, semilla, códigos de respaldo y contraseñas del
+  historial en la ficha. En castellano y en inglés. Un único sitio para todos (`ClipboardHelper`,
+  `Pages/ClipboardHelper.cs`).
+- **Windows: los avisos no se veían.** Desde la primera versión, en Windows ningún aviso
+  («Contraseña copiada», «Guardado», «Portapapeles vaciado»…) llegaba a pintarse: se pedían, pero no
+  había nada que los enseñara. Ahora salen como en Android: una franja oscura abajo y centrada en la
+  ventana, que se va sola a los 3 s, no se lleva los clics y, si llega otro, lo sustituye (un
+  `Popup` de WinUI; sin notificaciones del sistema, que la versión EXE no puede registrar).
+- Android 13 y posteriores enseñan además su propio aviso del sistema al copiar, pero no en todas
+  las capas de los fabricantes y la app no puede saber si ha salido: el nuestro se queda siempre (es
+  el único que dice qué se ha copiado y cuándo se borra).
+- Pruebas: 488 (cada copia comprueba el texto de su aviso, en los dos idiomas; la franja de Windows,
+  sobre una isla de XAML oculta). Cobertura de toda la app: **90,8 %** (4290 de 4727) (General 8.6).
+
+**English.** Every copy button now shows a toast saying what was copied and, for sensitive items
+when the clipboard is cleared automatically, when it will be cleared («Password copied · clears in
+30 s»). On Windows, toasts were never displayed: they now appear as a short strip at the bottom of
+the window.
+
+Y lo que estaba sin publicar:
 
 - **Chrome ya no se admite** (decisión del 2026-11-25: la Chrome Web Store cobra por publicar). La
   extensión es para **Edge y Firefox**, cada una desde su tienda. Fuera la opción de Chrome de

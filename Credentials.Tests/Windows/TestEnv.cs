@@ -43,6 +43,10 @@ internal sealed class TestEnv : IDisposable
     /// <summary>Ventana «STATIC» oculta de este hilo: nunca se enseña.</summary>
     public IntPtr Hwnd { get; }
 
+    /// <summary>Otra ventana «STATIC» oculta, del hilo que la pide (el de XAML, para colgarle una isla).</summary>
+    public static IntPtr CreateHiddenWindow() =>
+        CreateWindowEx(0x80, "STATIC", "sOC prueba XAML", 0x80000000, 0, 0, 400, 300, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
+
     public void Dispose()
     {
         Store.Lock();

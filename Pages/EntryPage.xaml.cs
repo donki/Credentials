@@ -109,7 +109,7 @@ public partial class EntryPage : ContentPage
             row.Add(new Label { Text = $"{h.ChangedAt.LocalDateTime:g} · {new string('•', Math.Min(12, h.Password.Length))}", Style = (Style)Application.Current!.Resources["HintText"], VerticalOptions = LayoutOptions.Center });
             var copy = new ImageButton { Style = (Style)Application.Current.Resources["RowIconButton"], Source = "ic_copy.png" };
             var password = h.Password;
-            copy.Clicked += async (_, _) => await ClipboardHelper.CopyAsync(password, _settings, _toast, _l["CopiedPassword"], _l["ClipboardCleared"], sensitive: true);
+            copy.Clicked += async (_, _) => await ClipboardHelper.CopyAsync(password, _settings, _toast, _l, "CopiedPassword", sensitive: true);
             row.Add(copy, 1);
             HistoryBox.Add(row);
         }
@@ -184,8 +184,8 @@ public partial class EntryPage : ContentPage
         EyeButton.Source = PasswordEntry.IsPassword ? "ic_eye.png" : "ic_eye_off.png";
     }
 
-    private async void OnCopyUserClicked(object? sender, EventArgs e) => await ClipboardHelper.CopyAsync(UsernameEntry.Text ?? string.Empty, _settings, _toast, _l["CopiedUser"], _l["ClipboardCleared"], sensitive: false);
-    private async void OnCopyPasswordClicked(object? sender, EventArgs e) => await ClipboardHelper.CopyAsync(PasswordEntry.Text ?? string.Empty, _settings, _toast, _l["CopiedPassword"], _l["ClipboardCleared"], sensitive: true);
+    private async void OnCopyUserClicked(object? sender, EventArgs e) => await ClipboardHelper.CopyAsync(UsernameEntry.Text ?? string.Empty, _settings, _toast, _l, "CopiedUser", sensitive: false);
+    private async void OnCopyPasswordClicked(object? sender, EventArgs e) => await ClipboardHelper.CopyAsync(PasswordEntry.Text ?? string.Empty, _settings, _toast, _l, "CopiedPassword", sensitive: true);
 
     private async void OnOpenUrlClicked(object? sender, EventArgs e)
     {
@@ -265,7 +265,7 @@ public partial class EntryPage : ContentPage
     private async void OnCopySeedClicked(object? sender, EventArgs e)
     {
         if (Totp.Parse(_entry.Totp) is { } t)
-            await ClipboardHelper.CopyAsync(t.Secret, _settings, _toast, _l["CopiedSeed"], _l["ClipboardCleared"], sensitive: true);
+            await ClipboardHelper.CopyAsync(t.Secret, _settings, _toast, _l, "CopiedSeed", sensitive: true);
     }
 
     // ------------------------------------------------------------------ codigos de respaldo
@@ -330,7 +330,7 @@ public partial class EntryPage : ContentPage
             used.CheckedChanged += (_, a) => { item.Used = a.Value; _dirty = true; RenderRecovery(); };
             row.Add(used, 1);
             var copy = new ImageButton { Style = (Style)resources["RowIconButton"], Source = "ic_copy.png" };
-            copy.Clicked += async (_, _) => await ClipboardHelper.CopyAsync(item.Code, _settings, _toast, _l["CopiedRecovery"], _l["ClipboardCleared"], sensitive: true);
+            copy.Clicked += async (_, _) => await ClipboardHelper.CopyAsync(item.Code, _settings, _toast, _l, "CopiedRecovery", sensitive: true);
             row.Add(copy, 2);
             var remove = new ImageButton { Style = (Style)resources["RowIconButton"], Source = "ic_trash.png" };
             remove.Clicked += (_, _) => { _entry.RecoveryCodes.Remove(item); _dirty = true; RenderRecovery(); };
@@ -374,7 +374,7 @@ public partial class EntryPage : ContentPage
     private async void OnCopyCodeClicked(object? sender, EventArgs e)
     {
         if (Totp.Parse(_entry.Totp) is { } t)
-            await ClipboardHelper.CopyAsync(t.Now().Code, _settings, _toast, _l["CopiedCode"], _l["ClipboardCleared"], sensitive: true);
+            await ClipboardHelper.CopyAsync(t.Now().Code, _settings, _toast, _l, "CopiedCode", sensitive: true);
     }
 
     private async void OnScanClicked(object? sender, EventArgs e)

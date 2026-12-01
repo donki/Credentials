@@ -97,6 +97,57 @@ public sealed class WindowsCodeTests : IDisposable
     }
 
     [Fact]
+    public void El_aviso_se_pinta_abajo_en_la_ventana_y_se_va_solo()
+    {
+        // Centrada y a 40 del borde de abajo; nunca fuera de la ventana.
+        Assert.Equal((150d, 520d), ToastStrip.Place(500, 600, 200, 40));
+        Assert.Equal((0d, 0d), ToastStrip.Place(100, 30, 200, 40));
+
+        var duration = ToastStrip.Duration;
+        ToastStrip.Duration = TimeSpan.FromMilliseconds(200);
+        try
+        {
+            var (first, second, stripText, gone) = WinUIHost.Run(() =>
+            {
+                // Una raiz de XAML de verdad sobre una ventana Win32 oculta (nunca se enseña).
+                var hwnd = TestEnv.CreateHiddenWindow();
+                var island = new Microsoft.UI.Xaml.Hosting.DesktopWindowXamlSource();
+                island.Initialize(Microsoft.UI.Win32Interop.GetWindowIdFromWindow(hwnd));
+                var content = new Microsoft.UI.Xaml.Controls.Grid { Width = 400, Height = 300 };
+                island.Content = content;
+                var root = content.XamlRoot;
+
+                // Sin raiz, o sin texto: nada.
+                Assert.False(ToastStrip.Show(null, "hola"));
+                Assert.False(ToastStrip.Show(root, string.Empty));
+
+                // Un aviso, y el siguiente sustituye al primero.
+                Assert.True(ToastStrip.Show(root, "Contraseña copiada"));
+                var first = ToastStrip.Current!;
+                Assert.True(new ToastService { Root = () => root }.Root() == root);
+                Assert.True(ToastStrip.Show(root, "Código copiado · se borrará en 30 s"));
+                var second = ToastStrip.Current!;
+                var text = ((Microsoft.UI.Xaml.Controls.TextBlock)((Microsoft.UI.Xaml.Controls.Border)second.Child).Child).Text;
+                return (first, second, text, island);
+            });
+            Assert.NotSame(first, second);
+            Assert.False(WinUIHost.Run(() => first.IsOpen));
+            Assert.True(WinUIHost.Run(() => second.IsOpen && !second.IsHitTestVisible));
+            Assert.Equal("Código copiado · se borrará en 30 s", stripText);
+
+            // Se va solo pasado su tiempo.
+            Assert.True(SpinWait.SpinUntil(() => WinUIHost.Run(() => ToastStrip.Current is null), TimeSpan.FromSeconds(10)));
+            Assert.False(WinUIHost.Run(() => second.IsOpen));
+            WinUIHost.Run(() => { gone.Dispose(); return 0; });
+        }
+        finally
+        {
+            ToastStrip.Duration = duration;
+            WinUIHost.Run(() => { ToastStrip.Hide(); return 0; });
+        }
+    }
+
+    [Fact]
     public void Gestor_de_errores_de_WinUI()
     {
         // Instalarlo engancha tambien lo de Windows (aqui sin Application de WinUI).

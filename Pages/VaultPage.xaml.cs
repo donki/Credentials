@@ -258,48 +258,19 @@ public partial class VaultPage : ContentPage
     private async void OnCopyUserClicked(object? sender, EventArgs e)
     {
         if ((sender as BindableObject)?.BindingContext is EntryRow row)
-            await ClipboardHelper.CopyAsync(row.Entry.Username, _settings, _toast, _l["CopiedUser"], _l["ClipboardCleared"], sensitive: false);
+            await ClipboardHelper.CopyAsync(row.Entry.Username, _settings, _toast, _l, "CopiedUser", sensitive: false);
     }
 
     private async void OnCopyPasswordClicked(object? sender, EventArgs e)
     {
         if ((sender as BindableObject)?.BindingContext is EntryRow row)
-            await ClipboardHelper.CopyAsync(row.Entry.Password, _settings, _toast, _l["CopiedPassword"], _l["ClipboardCleared"], sensitive: true);
+            await ClipboardHelper.CopyAsync(row.Entry.Password, _settings, _toast, _l, "CopiedPassword", sensitive: true);
     }
 
     private async void OnCopyCodeClicked(object? sender, EventArgs e)
     {
         if ((sender as BindableObject)?.BindingContext is EntryRow row && Totp.Parse(row.Entry.Totp) is { } t)
-            await ClipboardHelper.CopyAsync(t.Now().Code, _settings, _toast, _l["CopiedCode"], _l["ClipboardCleared"], sensitive: true);
-    }
-}
-
-/// <summary>Portapapeles con vaciado automatico para lo sensible (contraseñas, codigos).</summary>
-public static class ClipboardHelper
-{
-    public static async Task CopyAsync(string text, ISettingsService settings, IToastService toast, string message, string clearedMessage, bool sensitive)
-    {
-        if (text.Length == 0)
-            return;
-        var clipboard = ServiceHelper.GetRequiredService<IClipboard>();
-        await clipboard.SetTextAsync(text);
-        toast.Show(message);
-        if (!sensitive || settings.ClipboardSeconds <= 0)
-            return;
-        var seconds = settings.ClipboardSeconds;
-        _ = Task.Run(async () =>
-        {
-            await Task.Delay(TimeSpan.FromSeconds(seconds));
-            try
-            {
-                if (await clipboard.GetTextAsync() == text)
-                {
-                    await clipboard.SetTextAsync(" ");
-                    toast.Show(clearedMessage);
-                }
-            }
-            catch (Exception) { }
-        });
+            await ClipboardHelper.CopyAsync(t.Now().Code, _settings, _toast, _l, "CopiedCode", sensitive: true);
     }
 }
 

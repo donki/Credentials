@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using Credentials.Models;
 using Credentials.Pages;
 
@@ -312,6 +312,7 @@ public class VaultPageTests
         Assert.Equal(app["CopiedUser"], app.Toast.Shown[^1]);
         await Ui.Call(page, "OnCopyPasswordClicked", sender, EventArgs.Empty);
         Assert.Equal("clave-1", app.Clipboard.Text);
+        Assert.Equal(app["CopiedPassword"], app.Toast.Shown[^1]);   // sin vaciado: sin «se borrará»
         await Ui.Call(page, "OnCopyCodeClicked", sender, EventArgs.Empty);
         Assert.Matches(@"^\d{6}$", app.Clipboard.Text);
         Assert.Equal(app["CopiedCode"], app.Toast.Shown[^1]);
@@ -326,6 +327,33 @@ public class VaultPageTests
         Assert.Equal(before, app.Clipboard.History.Count);
     }
 
+    [Theory]
+    [InlineData("es", "Usuario copiado", "Contraseña copiada · se borrará en 45 s", "Código copiado · se borrará en 45 s")]
+    [InlineData("en", "User name copied", "Password copied · clears in 45 s", "Code copied · clears in 45 s")]
+    public async Task Cada_copia_avisa_con_lo_copiado_y_cuando_se_borra(string language, string user, string password, string code)
+    {
+        using var app = TestHost.Start(language);
+        await app.CreateVaultAsync("contraseña-larga", Sample());
+        app.Settings.ClipboardSeconds = 45;
+        var page = new VaultPage();
+        var sender = new ImageButton { BindingContext = Rows(page).Single(r => r.Title == "GitHub") };
+
+        await Ui.Call(page, "OnCopyUserClicked", sender, EventArgs.Empty);
+        await Ui.Call(page, "OnCopyPasswordClicked", sender, EventArgs.Empty);
+        await Ui.Call(page, "OnCopyCodeClicked", sender, EventArgs.Empty);
+        Assert.Equal([user, password, code], app.Toast.Shown);
+    }
+
+    [Fact]
+    public void El_texto_del_aviso()
+    {
+        using var app = TestHost.Start();
+        Assert.Equal("Contraseña copiada", ClipboardHelper.Message(app.Texts, "CopiedPassword", sensitive: true, clearSeconds: 0));
+        Assert.Equal("Usuario copiado", ClipboardHelper.Message(app.Texts, "CopiedUser", sensitive: false, clearSeconds: 30));
+        Assert.Equal("Semilla copiada · se borrará en 10 s", ClipboardHelper.Message(app.Texts, "CopiedSeed", sensitive: true, clearSeconds: 10));
+        app.Texts.SetLanguage("en");
+        Assert.Equal("Backup code copied · clears in 120 s", ClipboardHelper.Message(app.Texts, "CopiedRecovery", sensitive: true, clearSeconds: 120));
+    }
     [Fact]
     public async Task Lo_sensible_se_borra_del_portapapeles_pasado_el_tiempo()
     {

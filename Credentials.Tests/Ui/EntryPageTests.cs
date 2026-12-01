@@ -1,4 +1,4 @@
-using Credentials.Models;
+﻿using Credentials.Models;
 using Credentials.Pages;
 using Credentials.Services;
 using ZXing.Net.Maui.Controls;
@@ -163,18 +163,22 @@ public class EntryPageTests
     {
         var (app, _, page, _) = await Open();
         using var _app = app;
+        // Cada boton de copiar avisa de que ha copiado; lo sensible, ademas, de cuando se borra (30 s por defecto).
         await Ui.Call(page, "OnCopyUserClicked");
         Assert.Equal("ana@example.com", app.Clipboard.Text);
+        Assert.Equal("Usuario copiado", app.Toast.Shown[^1]);
         await Ui.Call(page, "OnCopyPasswordClicked");
         Assert.Equal("vieja-clave", app.Clipboard.Text);
+        Assert.Equal("Contraseña copiada · se borrará en 30 s", app.Toast.Shown[^1]);
         await Ui.Call(page, "OnCopyCodeClicked");
         Assert.Matches(@"^\d{6}$", app.Clipboard.Text);
-        Assert.Equal(app["CopiedCode"], app.Toast.Shown[^1]);
+        Assert.Equal("Código copiado · se borrará en 30 s", app.Toast.Shown[^1]);
 
         // La contraseña de antes, desde el historial (la mas reciente primero).
         var historyCopy = ((Grid)page.Find<VerticalStackLayout>("HistoryBox")[0]).Children.OfType<ImageButton>().Single();
         await AsyncVoid.Run(historyCopy.SendClicked);
         Assert.Equal("segunda", app.Clipboard.Text);
+        Assert.Equal("Contraseña copiada · se borrará en 30 s", app.Toast.Shown[^1]);
 
         await Ui.Call(page, "OnOpenUrlClicked");
         Assert.Equal("https://github.com/", app.Browser.Opened.Single().ToString());
@@ -279,7 +283,7 @@ public class EntryPageTests
         Assert.StartsWith("otpauth://totp/", page.Find<BarcodeGeneratorView>("SeedQr").Value);
         await Ui.Call(page, "OnCopySeedClicked");
         Assert.Equal("JBSWY3DPEHPK3PXP", app.Clipboard.Text);
-        Assert.Equal(app["CopiedSeed"], app.Toast.Shown[^1]);
+        Assert.Equal("Semilla copiada · se borrará en 30 s", app.Toast.Shown[^1]);
         page.Find<ImageButton>("SeedButton").SendClicked();
         Assert.False(page.Find<VisualElement>("SeedQrBox").IsVisible);
         Assert.Null(page.Find<BarcodeGeneratorView>("SeedQr").Value);
@@ -313,6 +317,7 @@ public class EntryPageTests
         var buttons = row.Children.OfType<ImageButton>().ToList();
         await AsyncVoid.Run(buttons[0].SendClicked);
         Assert.Equal("AAA-111", app.Clipboard.Text);
+        Assert.Equal("Código de respaldo copiado · se borrará en 30 s", app.Toast.Shown[^1]);
         buttons[1].SendClicked();
         Assert.Equal(3, Working(page).RecoveryCodes.Count);
         Assert.Equal(3, box.Count);

@@ -247,6 +247,7 @@ public class LocalizationService : ILocalizationService
         ["CopiedCode"] = "Code copied",
         ["Copied"] = "Copied",
         ["ClipboardCleared"] = "Clipboard cleared",
+        ["CopiedWillClear"] = "{0} · clears in {1} s",
 
         // Detalle
         ["Title"] = "Title",
@@ -568,6 +569,7 @@ public class LocalizationService : ILocalizationService
         ["CopiedCode"] = "Código copiado",
         ["Copied"] = "Copiado",
         ["ClipboardCleared"] = "Portapapeles vaciado",
+        ["CopiedWillClear"] = "{0} · se borrará en {1} s",
 
         // Detalle
         ["Title"] = "Título",
