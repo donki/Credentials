@@ -37,7 +37,12 @@ public sealed class DesktopHost : IDesktopHost
         return new TrayIcon(WinRT.Interop.WindowNative.GetWindowHandle(native), text, () => native.Close());
     }
 
-    public void Post(Window window, Action action) => Native(window)?.DispatcherQueue.TryEnqueue(() => action());
+    // Envuelta en CrashGuard: un error dentro de TryEnqueue cerraria la app (0xc000027b) sin pasar por el gestor.
+    public void Post(Window window, Action action)
+    {
+        if (Native(window)?.DispatcherQueue is { } queue)
+            SocShared.CrashGuard.TryEnqueueGuarded(queue, action, "DesktopHost.Post");
+    }
 
     public void StartDesktopAutofill(VaultStore store, ISettingsService settings, ILocalizationService l)
     {

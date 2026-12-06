@@ -22,11 +22,11 @@ public class ToastService : IToastService
     internal Func<XamlRoot?> Root { get; init; } = MainRoot;
 
     public void Show(string message) =>
-        MainThread.BeginInvokeOnMainThread(() =>
+        SocShared.CrashGuard.BeginInvokeOnMainThread(() =>
         {
             ToastRequested?.Invoke(message);
             ToastStrip.Show(Root(), message);
-        });
+        }, "ToastService.Show");
 
     /// <summary>La raiz de XAML de la primera ventana de MAUI que ya tenga ventana de WinUI con contenido.</summary>
     internal static XamlRoot? MainRoot() =>

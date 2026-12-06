@@ -150,13 +150,15 @@ public sealed class WindowsCodeTests : IDisposable
     [Fact]
     public void Gestor_de_errores_de_WinUI()
     {
-        // Instalarlo engancha tambien lo de Windows (aqui sin Application de WinUI).
+        // Instalarlo engancha tambien lo de Windows (aqui sin Application de WinUI), sin mensajes.
         CrashReporting.Install();
+        Assert.True(SocShared.CrashGuard.RedactMessages);
+        Assert.IsType<SocShared.CrashGuard.GuardedDispatcherProvider>(Microsoft.Maui.Dispatching.DispatcherProvider.Current);
         // Sin Application de WinUI no hay nada que enganchar; si preguntarlo falla, se apunta y sigue.
-        CrashReporting.HookWinUI(() => null);
-        CrashReporting.HookWinUI(() => throw new InvalidOperationException("sin WinUI"));
+        SocShared.CrashGuard.HookWinUI(() => null);
+        SocShared.CrashGuard.HookWinUI(() => throw new InvalidOperationException("sin WinUI"));
         Assert.True(File.Exists(SocShared.CrashGuard.LogPath));
-        Assert.Contains("CrashReporting.Install (Windows)", File.ReadAllText(SocShared.CrashGuard.LogPath));
+        Assert.Contains("CrashGuard.Install (Windows)", File.ReadAllText(SocShared.CrashGuard.LogPath));
         Assert.DoesNotContain("sin WinUI", File.ReadAllText(SocShared.CrashGuard.LogPath));   // sin el mensaje
     }
 

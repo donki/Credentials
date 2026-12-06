@@ -402,22 +402,20 @@ public class HelpersTests
         }
         catch (Exception ex) { original = ex; }
         var aggregate = new AggregateException(original, new ArgumentException("x"));
-        var redacted = new CrashReporting.RedactedException(aggregate);
-        var text = redacted.ToString();
+        // El registro de CrashGuard con redactMessages (lo que pone CrashReporting.Install).
+        var text = SocShared.CrashGuard.Redact(aggregate);
         Assert.DoesNotContain("secreta-123", text);
         Assert.Contains("System.AggregateException", text);
         Assert.Contains("---> System.InvalidOperationException", text);
         Assert.Contains("---> System.FormatException", text);
         Assert.Contains("---> System.ArgumentException", text);
         Assert.Contains("HResult 0x", text);
-        Assert.Equal(aggregate.StackTrace, redacted.StackTrace);
-        Assert.DoesNotContain("secreta", redacted.Message);
 
         // Una cadena sin fin (mas de 8 niveles) se corta.
         Exception deep = new Exception("0");
         for (var i = 1; i < 15; i++)
             deep = new Exception(i.ToString(), deep);
-        var lines = new CrashReporting.RedactedException(deep).ToString().Split('\n').Count(l => l.Contains("--->"));
+        var lines = SocShared.CrashGuard.Redact(deep).Split('\n').Count(l => l.Contains("--->"));
         Assert.Equal(8, lines);
     }
 
