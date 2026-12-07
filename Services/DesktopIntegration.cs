@@ -150,8 +150,9 @@ public sealed class DesktopIntegration(VaultStore store, ISettingsService settin
                     _hideAfterUnlock = false;
                     return;
                 }
-                if (window.Page is { } page)
-                    await _flow.OfferAfterUnlockAsync(new PagePrompts(dialogs, page), settings, l);
+                // La pagina a la vista, no el Shell, en el que el dialogo no se pinta (Helpers.DialogHost).
+                if (window.Page is { } root)
+                    await _flow.OfferAfterUnlockAsync(new PagePrompts(dialogs, DialogHost.Visible(root, p => p is UnlockPage)), settings, l);
                 // Si la ventana solo salio para pedir la contraseña, vuelve a la bandeja.
                 if (_hideAfterUnlock)
                 {

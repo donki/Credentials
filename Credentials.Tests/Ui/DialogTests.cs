@@ -81,4 +81,38 @@ public class DialogTests
         Buttons(page).Single(b => b.Text == app["Ok"]).SendClicked();
         await shown.WaitAsync(TimeSpan.FromSeconds(10));
     }
+
+    [Fact]
+    public async Task El_dialogo_va_en_la_pagina_a_la_vista_no_en_el_Shell()
+    {
+        using var app = Start();
+        var dialogs = new ModernDialogService();
+        var window = (Window)((IApplication)app.App).CreateWindow(null);
+        var shell = Assert.IsType<AppShell>(window.Page);
+        // La boveda a la vista en el Shell (sin pantalla el Shell no la crea solo).
+        Ui.ShowInShell(shell, new VaultPage());
+
+        // El fallo: sobre el Shell ModernDialog no pinta nada y la pregunta se queda esperando.
+        var lost = dialogs.ActionSheetAsync(shell, "Elige", "Cancelar", "Uno");
+        await Task.Delay(50);
+        Assert.False(lost.IsCompleted);
+
+        // La boveda (nueva) saca su puerta como modal: lo que se ve es la puerta. Sin contarla (la que
+        // se esta cerrando al desbloquear), la boveda; y ahi el dialogo si sale y se contesta.
+        await Ui.Until(() => shell.Navigation.ModalStack.Count > 0);
+        Assert.IsType<UnlockPage>(Credentials.Helpers.DialogHost.Visible(shell));
+        var vault = Assert.IsType<VaultPage>(Credentials.Helpers.DialogHost.Visible(shell, p => p is UnlockPage));
+        var sheet = dialogs.ActionSheetAsync(vault, "Elige", "Cancelar", "Uno", "Dos");
+        Buttons(vault).Single(b => b.Text == "Uno").SendClicked();
+        Assert.Equal("Uno", await sheet.WaitAsync(TimeSpan.FromSeconds(10)));
+
+        // Dentro de una pila de navegacion, la de arriba; una pagina suelta, ella misma.
+        var top = new ContentPage();
+        var stack = new NavigationPage(new ContentPage());
+        await stack.PushAsync(top, animated: false);
+        Assert.Same(top, Credentials.Helpers.DialogHost.Visible(stack));
+        Assert.Same(top, Credentials.Helpers.DialogHost.Visible(top));
+        var detail = new ContentPage();
+        Assert.Same(detail, Credentials.Helpers.DialogHost.Visible(new FlyoutPage { Flyout = new ContentPage { Title = "menu" }, Detail = detail }));
+    }
 }

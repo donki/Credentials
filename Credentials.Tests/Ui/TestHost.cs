@@ -206,6 +206,17 @@ internal sealed class AsyncVoid : SynchronizationContext
 /// <summary>Atajos para tocar las paginas como el usuario.</summary>
 internal static class Ui
 {
+    /// <summary>
+    /// Pone la pagina como la que se ve en la seccion actual del Shell. Sin pantalla el Shell no crea
+    /// la pagina de su plantilla, y con plantilla el Content suelto no cuenta: se quita la plantilla.
+    /// </summary>
+    public static void ShowInShell(Shell shell, Page page)
+    {
+        var content = shell.CurrentItem.CurrentItem.CurrentItem;
+        content.ContentTemplate = null;
+        content.Content = page;
+    }
+
     public static T Find<T>(this Element page, string name) where T : Element =>
         page.FindByName<T>(name) ?? throw new InvalidOperationException($"No hay «{name}» en {page.GetType().Name}.");
 

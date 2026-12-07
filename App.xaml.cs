@@ -72,8 +72,10 @@ public partial class App : Application
                         // Si sale la guia de configuracion, nada de preguntas sueltas.
                         if (TutorialOpening)
                             return;
-                        if (window.Page is { } page)
-                            await android.OfferAutofillAfterUnlockAsync(page);
+                        // La pagina a la vista, no el Shell: sobre el Shell el dialogo no se pinta
+                        // (Helpers.DialogHost). La puerta que se esta cerrando no cuenta.
+                        if (window.Page is { } root)
+                            await android.OfferAutofillAfterUnlockAsync(DialogHost.Visible(root, p => p is Pages.UnlockPage));
                     }
                     catch (Exception) { }
                 });

@@ -252,6 +252,33 @@ public class AndroidAutofillTests
     }
 
     [Fact]
+    public async Task WaitGate_EndsWhenTheVaultOpens_EvenIfThatPageNeverCloses()
+    {
+        // Vivo, 2026-12-06: con la app abierta por detras, la actividad del autocompletar se
+        // desbloqueaba en otra puerta y la suya no se cerraba nunca: se quedaba enseñando la boveda.
+        using var box = Sandbox.Create();
+        await box.Store.CreateAsync(Master);
+        box.Store.Lock();
+        var shown = 0;
+        var wait = AndroidAutofillLogic.WaitGateAsync(box.Store, closed => { shown++; return Task.FromResult(true); });
+        Assert.False(wait.IsCompleted);
+        await box.Store.UnlockAsync(Master);   // por otra puerta: la nuestra no avisa
+        await wait.WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.Equal(1, shown);
+
+        // Ya abierta: ni se enseña.
+        await AndroidAutofillLogic.WaitGateAsync(box.Store, _ => throw new InvalidOperationException("no deberia"));
+
+        // Cerrada sin abrir (atras en la puerta): se acaba igual, con la boveda cerrada.
+        box.Store.Lock();
+        await AndroidAutofillLogic.WaitGateAsync(box.Store, closed => { closed(); return Task.FromResult(true); }).WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.False(box.Store.IsUnlocked);
+
+        // Sin ventana donde ponerla: no se espera a nada.
+        await AndroidAutofillLogic.WaitGateAsync(box.Store, _ => Task.FromResult(false)).WaitAsync(TimeSpan.FromSeconds(10));
+    }
+
+    [Fact]
     public async Task ScreenOff_LocksUnlessTrusted()
     {
         using var box = Sandbox.Create();
@@ -285,7 +312,7 @@ public class AndroidAutofillTests
         using var box = Sandbox.Create();
         var l = box.Texts("es");
         var sheets = new List<string>();
-        var answers = new Queue<string?>([l["AutofillUseThis"], l["ExtDontAsk"], null]);
+        var answers = new Queue<string?>([l["AutofillSwitch"], l["ExtDontAsk"], null]);
         Task<string?> Sheet(string title, string cancel, string[] options)
         {
             sheets.Add($"{title}|{cancel}|{string.Join(",", options)}");
@@ -300,7 +327,7 @@ public class AndroidAutofillTests
 
         var offer = new AutofillSetupLogic();
         await offer.OfferAfterUnlockAsync(Sheet, box.Settings, l, () => true, () => false, () => requests++);
-        Assert.Equal($"{l["AutofillOfferTitle"]}|{l["NotNow"]}|{l["AutofillUseThis"]},{l["ExtDontAsk"]}", Assert.Single(sheets));
+        Assert.Equal($"{l["AutofillOfferTitle"]}|{l["NotNow"]}|{l["AutofillSwitch"]},{l["ExtDontAsk"]}", Assert.Single(sheets));
         Assert.Equal(1, requests);
         await offer.OfferAfterUnlockAsync(Sheet, box.Settings, l, () => true, () => false, () => requests++);
         Assert.Single(sheets);   // una vez por sesion

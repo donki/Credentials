@@ -2,6 +2,42 @@
 
 Todas las versiones siguen el esquema de fecha `AAAA.MM.DD.NN` (constitución 11).
 
+## 2026.12.06.00 — Vuelve la pregunta de autocompletar al desbloquear
+
+`versionCode`: 2026120600
+
+- **Android: tras desbloquear no salía la pregunta de usar esta aplicación para autocompletar**
+  cuando el servicio activo era otro (el de Google, por ejemplo). Causa: la pregunta se pedía sobre
+  la página de la ventana, que es el `Shell`, y `ModernDialog` solo sabe pintar sobre una
+  `ContentPage`; con el `Shell` no pintaba nada, no daba error y la pregunta se quedaba esperando
+  (y ya contaba como hecha en esa sesión). Ahora se pinta sobre la página que se ve (la bóveda;
+  `Helpers/DialogHost`), sin contar la puerta de desbloqueo que se está cerrando. Comprobado en un
+  Vivo con Android 16 y el autocompletar de Google activo.
+- **Android: rellenar en otra app con la bóveda cerrada y la aplicación abierta por detrás** dejaba
+  la pantalla de autocompletar enseñando la bóveda, sin volver a la app ni rellenar. Causa: la
+  puerta del autocompletar se ponía en la primera ventana de la aplicación (la de la pantalla
+  principal, que no se ve) y se esperaba a que esa página se cerrara; el desbloqueo se hacía en la
+  puerta de la ventana del autocompletar y la otra no se cerraba nunca. Ahora va en la ventana de la
+  actividad que está delante y se espera a que la bóveda se abra o a que se cierre la puerta, lo que
+  pase antes (`AndroidAutofillLogic.WaitGateAsync`).
+- En la pregunta de autocompletar, el botón dice «Usar sOC Credentials» (el texto largo, «Usar sOC
+  Credentials para autocompletar», no cabía en el botón y salía cortado).
+- **Windows: el mismo fallo en la pregunta de instalar la extensión del navegador** tras
+  desbloquear (se pedía también sobre el `Shell`): mismo arreglo, pendiente de ver en el PC.
+- **Windows: un error dentro de algo encolado al hilo de la interfaz cerraba la aplicación de golpe**
+  (0xc000027b, sin aviso): ahora se registra y se avisa como los demás. El gestor de excepciones es
+  el común (`Mobile/Shared/CrashGuard.cs`) con su registro sin mensajes (solo tipo, HResult y pila;
+  igual que hasta ahora), en vez del propio de la aplicación.
+- Pruebas: 489 (la pregunta de Android va sobre la bóveda y no sobre el `Shell`; la puerta del autocompletar acaba aunque su página no se cierre; el diálogo real
+  sobre el `Shell` se queda sin pintar y sobre la página a la vista sale y se contesta). Cobertura de
+  toda la app: **90,8 %** (4312 de 4751) (General 8.6).
+
+**English.** Android: after unlocking, the offer to use this app for autofill did not appear when
+another autofill service was active (the dialog was drawn on the Shell, where it cannot be shown).
+It now appears on the visible page. The same fix applies to the browser extension offer on Windows.
+Autofilling another app with the vault locked and the app open in the background no longer gets
+stuck on the vault screen.
+
 ## 2026.12.01.00 — Aviso al copiar, también en Windows; Chrome retirado
 
 `versionCode`: 2026120100 · Windows `2026.12.1.0` · extensión `2026.12.1.0`

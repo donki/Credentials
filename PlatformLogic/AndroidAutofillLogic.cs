@@ -250,6 +250,34 @@ public static class AndroidAutofillLogic
         return store.IsUnlocked;
     }
 
+    /// <summary>
+    /// Enseña la puerta del autocompletar (<paramref name="showGate"/> la pone y avisa con su
+    /// argumento cuando se cierra; false si no hay donde ponerla) y espera a que se cierre <b>o</b> a
+    /// que la boveda se abra por el camino que sea. Antes solo se esperaba a que la pagina se cerrara:
+    /// con la aplicacion abierta por detras, la actividad del autocompletar tenia su propia ventana con
+    /// la puerta de la boveda, se desbloqueaba en esa y la otra no llegaba a cerrarse, asi que la
+    /// actividad se quedaba enseñando la boveda sin devolver nada a la app que pedia rellenar
+    /// (Vivo, 2026-12-06).
+    /// </summary>
+    public static async Task WaitGateAsync(VaultStore store, Func<Action, Task<bool>> showGate)
+    {
+        var done = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        void OnUnlocked() => done.TrySetResult();
+        store.Unlocked += OnUnlocked;
+        try
+        {
+            if (store.IsUnlocked)
+                return;
+            if (!await showGate(() => done.TrySetResult()))
+                return;
+            await done.Task;
+        }
+        finally
+        {
+            store.Unlocked -= OnUnlocked;
+        }
+    }
+
     /// <summary>Al apagarse la pantalla la boveda se cierra, salvo con «Confiar en este usuario y dispositivo».</summary>
     public static void OnScreenOff(ISettingsService settings, VaultStore store)
     {
@@ -299,13 +327,13 @@ public sealed class AutofillSetupLogic
         if (_offeredThisSession || !settings.AskAutofill || !supported() || isOurs())
             return;
         _offeredThisSession = true;
-        var choice = await actionSheet(l["AutofillOfferTitle"], l["NotNow"], [l["AutofillUseThis"], l["ExtDontAsk"]]);
+        var choice = await actionSheet(l["AutofillOfferTitle"], l["NotNow"], [l["AutofillSwitch"], l["ExtDontAsk"]]);
         if (choice == l["ExtDontAsk"])
         {
             settings.AskAutofill = false;
             return;
         }
-        if (choice == l["AutofillUseThis"])
+        if (choice == l["AutofillSwitch"])
             request();
     }
 }

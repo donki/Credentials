@@ -8,8 +8,8 @@ de Proyectos de Software de sOCratic.
 
 ## Dónde conseguirla
 
-- **Google Play:** https://play.google.com/store/apps/details?id=com.socratic.credentials (cuando
-  esté publicada).
+- **Google Play:** https://play.google.com/store/apps/details?id=com.socratic.credentials (en
+  producción desde la 2026.12.01.00).
 - **Microsoft Store:** https://apps.microsoft.com/detail/9NDVHX1H2739 (sin las extensiones del
   navegador: para ellas hace falta el EXE de las releases de GitHub).
 - **Extensión para Edge** (Edge Add-ons): https://microsoftedge.microsoft.com/addons/detail/soc-credentials/pcilggpjodagihemfbimfbnnmlbfhfbk
@@ -156,6 +156,7 @@ memoria y servidores falsos.
 
 | Fecha | Pruebas | Cobertura de lo instrumentado | Cobertura sobre toda la app | Tiempo del banco |
 |---|---|---|---|---|
+| 2026-12-06 | 489 (pasan todas: 298 + 177 + 14) | 96,1 % (4312 de 4485 líneas) | **90,8 %** (4312 de 4751 líneas) | ≈64 s (13 s + 44 s + 7 s) |
 | 2026-11-25 | 484 (pasan todas: 298 + 173 + 13) | 96,1 % (4237 de 4407 líneas) | **90,7 %** (4237 de 4673 líneas) | ≈42 s (8 s + 33 s + 1 s) |
 | 2026-11-16 | 449 (pasan todas: 291 + 158) | 91,7 % (3684 de 4016 líneas) | **80,5 %** (3684 de 4575 líneas) | ≈40 s (9 s + 30 s) |
 | 2026-11-14 | 442 (pasan todas: 284 + 158) | 91,9 % (3658 de 3980 líneas) | **80,7 %** (3658 de 4535 líneas) | ≈44 s (10 s + 34 s) |

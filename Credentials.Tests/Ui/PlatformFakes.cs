@@ -213,8 +213,12 @@ internal sealed class FakeAndroid : IAndroidIntegration
 
     public void ApplyScreenshotPolicy() => Calls.Add("screenshots");
 
+    /// <summary>La pagina sobre la que se pidio la pregunta de autocompletar (tiene que ser una que se ve).</summary>
+    public Page? OfferedOn { get; private set; }
+
     public Task OfferAutofillAfterUnlockAsync(Page page)
     {
+        OfferedOn = page;
         Calls.Add("offer");
         return Task.CompletedTask;
     }

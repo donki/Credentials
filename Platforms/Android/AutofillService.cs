@@ -190,19 +190,23 @@ internal static class AutofillGate
 {
     public static Task<bool> EnsureUnlockedAsync(VaultStore store) =>
         AndroidAutofillLogic.EnsureUnlockedAsync(store, Helpers.ServiceHelper.GetRequiredService<ISettingsService>(), Helpers.ServiceHelper.GetRequiredService<IBiometric>(),
-            Helpers.ServiceHelper.GetRequiredService<ILocalizationService>(), ShowUnlockPageAsync);
+            Helpers.ServiceHelper.GetRequiredService<ILocalizationService>(), () => ShowUnlockPageAsync(store));
 
-    private static async Task ShowUnlockPageAsync()
+    /// <summary>
+    /// La puerta va en la ventana de la actividad que esta delante (la del autocompletar), no en la
+    /// primera de la aplicacion: con la aplicacion abierta por detras, esa es la de MainActivity y no se ve.
+    /// </summary>
+    private static Task ShowUnlockPageAsync(VaultStore store) => AndroidAutofillLogic.WaitGateAsync(store, async closed =>
     {
+        var windows = Microsoft.Maui.Controls.Application.Current?.Windows;
+        var window = windows?.FirstOrDefault(w => ReferenceEquals(w.Handler?.PlatformView, Platform.CurrentActivity)) ?? windows?.LastOrDefault();
+        if (window?.Page is not { } root)
+            return false;
         var page = new Pages.UnlockPage();
-        var tcs = new TaskCompletionSource();
-        page.Disappearing += (_, _) => tcs.TrySetResult();
-        if (Microsoft.Maui.Controls.Application.Current?.Windows.FirstOrDefault()?.Page is { } root)
-        {
-            await root.Navigation.PushModalAsync(page, animated: false);
-            await tcs.Task;
-        }
-    }
+        page.Disappearing += (_, _) => closed();
+        await root.Navigation.PushModalAsync(page, animated: false);
+        return true;
+    });
 }
 
 /// <summary>

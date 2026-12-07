@@ -536,8 +536,14 @@ public class PlatformTests
         app.Store.Lock();
         var window = NewWindow(app);
         Assert.NotEqual(900, window.Width);   // el tamaño es cosa del escritorio
+        var shell = Assert.IsType<AppShell>(window.Page);
+        // La boveda a la vista en el Shell (sin pantalla el Shell no la crea solo).
+        Ui.ShowInShell(shell, new VaultPage());
         await AsyncVoid.Run(() => app.Store.UnlockAsync(Master).GetAwaiter().GetResult());
         await Ui.Until(() => app.Android.Calls.Contains("offer"));
+        // Sobre la boveda, no sobre el Shell: ahi ModernDialog no pinta nada y la pregunta no salia
+        // nunca (fallo visto en el Xiaomi el 2026-11-27 con el autocompletar de Google activo).
+        Assert.IsType<VaultPage>(app.Android.OfferedOn);
 
         // Con la guia saliendo, no.
         TutorialOpening(true);
