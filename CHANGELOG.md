@@ -2,6 +2,14 @@
 
 Todas las versiones siguen el esquema de fecha `AAAA.MM.DD.NN` (constitución 11).
 
+## 2026.12.13.00 (2026121300)
+
+### Cambiado
+- **Código DEX reducido con R8** (aviso de Google Play del 2026-12-10: más de 10 MB de DEX sin
+  optimizar, plazo 15-2-2027): `AndroidLinkTool=r8` en Release y reglas propias en
+  `Platforms/Android/proguard.cfg`. El DEX pasa de 16,4 MB a 8,1 MB. Probada en un móvil real
+  con Android 16 (crear la bóveda, desbloquear, entrada con TOTP, escáner de QR con la cámara, Ajustes y capturas): sin cierres.
+
 ## 2026.12.06.00 — Vuelve la pregunta de autocompletar al desbloquear
 
 `versionCode`: 2026120600
