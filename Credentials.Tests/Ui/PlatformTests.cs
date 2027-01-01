@@ -14,6 +14,18 @@ public class PlatformTests
 {
     private const string Master = "contraseña-larga";
 
+    [Fact]
+    public void Cerrar_la_ventana_principal_termina_la_aplicacion()
+    {
+        // Antes el proceso se quedaba sin ventana y vivo si la lista de autocompletar habia salido alguna vez.
+        using var app = TestHost.Windows();
+        var window = NewWindow(app);
+        Assert.Equal(0, app.DesktopHost.ShutDown);
+        ((IWindow)window).Created();
+        ((IWindow)window).Destroying();
+        Assert.Equal(1, app.DesktopHost.ShutDown);
+    }
+
     private static Window NewWindow(TestHost app) => (Window)((IApplication)app.App).CreateWindow(null);
 
     /// <summary>Como cuando MAUI pone la ventana nativa (HandlerChanged).</summary>

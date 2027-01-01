@@ -142,4 +142,10 @@ public interface IDesktopHost
 
     /// <summary>La ventana nativa de <paramref name="window"/> para colocarla; null si no la hay.</summary>
     IWindowFrame? FrameOf(Window? window);
+
+    /// <summary>
+    /// La ventana principal se ha cerrado: suelta el autocompletar y la tuberia, y termina el proceso.
+    /// WinUI solo lo termina solo si no queda ninguna otra ventana, y la lista de autocompletar lo es.
+    /// </summary>
+    void Shutdown();
 }

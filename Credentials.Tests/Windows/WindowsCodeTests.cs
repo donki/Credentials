@@ -270,6 +270,30 @@ public sealed class WindowsCodeTests : IDisposable
     }
 
     [Fact]
+    public void Cerrar_la_principal_suelta_la_tuberia_y_termina_el_proceso()
+    {
+        var exits = 0;
+        var host = new DesktopHost { PipeName = "sOCCredentials.Pruebas." + Guid.NewGuid().ToString("N"), ExitProcess = () => exits++ };
+        host.StartExtensionServer(_env.Store, _env.Settings, () => { }, _ => { });
+        host.Shutdown();
+        host.Shutdown();   // otra vez no lanza
+        Assert.Equal(2, exits);
+    }
+
+    [Fact]
+    public void Cerrada_la_lista_de_autocompletar_no_vuelve_a_salir()
+    {
+        var window = WinUIHost.Run(() =>
+        {
+            var popup = new DesktopAutofill.Popup(_env.Texts);
+            popup.Close();   // sin haber salido nunca: no lanza
+            popup.Show([], new ScreenRect(0, 0, 10, 10), _ => { });
+            return popup.Window;
+        });
+        Assert.Null(window);
+    }
+
+    [Fact]
     public async Task Autocompletar_de_escritorio_sobre_la_ventana_de_prueba()
     {
         // Sin enganchar los avisos del foco (Start): con ellos rellenaria en las aplicaciones del PC.

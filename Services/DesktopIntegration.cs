@@ -70,6 +70,10 @@ public sealed class DesktopIntegration(VaultStore store, ISettingsService settin
         // Al minimizar, a la bandeja (icono en el area de notificacion con Abrir y Salir), si el
         // usuario no lo ha quitado en Ajustes.
         window.HandlerChanged += (_, _) => OnNativeWindow(window);
+        // Cerrada la principal (la X o «Salir» de la bandeja), el proceso termina. Antes se quedaba
+        // vivo sin ventana, con la boveda en memoria, gastando medio nucleo y sin contestar a la
+        // siguiente instancia (visto el 2027-01-01).
+        window.Destroying += (_, _) => host.Shutdown();
     }
 
     private void OnNativeWindow(Window window)

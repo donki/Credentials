@@ -33,11 +33,13 @@ public sealed class DesktopAutofill : IDisposable
     private readonly DesktopAutofillEngine _engine;
     private readonly WinEventProc _proc;
     private readonly List<IntPtr> _hooks = [];
+    private readonly Popup _popup;
 
     public DesktopAutofill(VaultStore store, ISettingsService settings, ILocalizationService l)
     {
         _proc = (_, evt, hwnd, idObject, idChild, _, _) => _engine!.OnWinEvent(evt, hwnd, idObject, idChild);
-        _engine = new DesktopAutofillEngine(store, settings, new Native(Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread()), new Popup(l));
+        _popup = new Popup(l);
+        _engine = new DesktopAutofillEngine(store, settings, new Native(Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread()), _popup);
         SetLog(_engine);
     }
 
@@ -64,6 +66,7 @@ public sealed class DesktopAutofill : IDisposable
             UnhookWinEvent(h);
         _hooks.Clear();
         _engine.Dispose();
+        _popup.Close();
     }
 
     /// <summary>Win32 de verdad.</summary>
@@ -104,11 +107,12 @@ public sealed class DesktopAutofill : IDisposable
     }
 
     /// <summary>La ventanita con la lista: sin marco, siempre encima y sin activarse nunca (se crea al enseñarla la primera vez).</summary>
-    private sealed class Popup(ILocalizationService l) : IAutofillPopup
+    internal sealed class Popup(ILocalizationService l) : IAutofillPopup
     {
         private WUX.Window? _window;
         private WUC.StackPanel? _panel;
         private IntPtr _hwnd;
+        private bool _closed;
         private readonly AutofillPopupState _state = new();
 
         private void Create()
@@ -141,6 +145,8 @@ public sealed class DesktopAutofill : IDisposable
 
         public void Show(IReadOnlyList<Credential> entries, ScreenRect field, Action<Credential> pick)
         {
+            if (_closed)
+                return;
             if (_window is null)
                 Create();
             _panel!.Children.Clear();
@@ -182,6 +188,17 @@ public sealed class DesktopAutofill : IDisposable
         {
             if (_state.Hide())
                 _window!.AppWindow.Hide();
+        }
+
+        /// <summary>La ventana de WinUI, si ya se ha creado (para las pruebas).</summary>
+        internal WUX.Window? Window => _window;
+
+        /// <summary>La cierra de verdad y ya no vuelve a salir: una ventana escondida mantiene vivo el proceso.</summary>
+        public void Close()
+        {
+            _closed = true;
+            _window?.Close();
+            _window = null;
         }
     }
 

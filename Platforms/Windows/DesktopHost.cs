@@ -72,6 +72,28 @@ public sealed class DesktopHost : IDesktopHost
         SetForegroundWindow(hwnd);
     }
 
+    /// <summary>Como termina el proceso (las pruebas ponen otra cosa).</summary>
+    internal Action ExitProcess { get; init; } = Exit;
+
+    public void Shutdown()
+    {
+        try { _desktopAutofill?.Dispose(); } catch (Exception) { }
+        _desktopAutofill = null;
+        try { _extensions?.Stop(); } catch (Exception) { }
+        _extensions = null;
+        ExitProcess();
+    }
+
+    private static void Exit()
+    {
+        // Por si el bucle de mensajes no llega a salir: a los cinco segundos, fuera igualmente. La
+        // boveda se guarda en un fichero temporal que luego se cambia de nombre: no queda a medias.
+        new Thread(() => { Thread.Sleep(5000); Environment.Exit(0); }) { IsBackground = true, Name = "sOC exit" }.Start();
+        // Despues de que la ventana acabe de cerrarse, no en medio.
+        if (Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread()?.TryEnqueue(() => Microsoft.UI.Xaml.Application.Current.Exit()) != true)
+            Environment.Exit(0);
+    }
+
     public IWindowFrame? FrameOf(Window? window) => Native(window) is { } native ? new WinUIFrame(native) : null;
 
     /// <summary>La AppWindow de WinUI vista como <see cref="IWindowFrame"/>.</summary>

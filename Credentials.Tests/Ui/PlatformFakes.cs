@@ -175,6 +175,10 @@ internal sealed class FakeDesktopHost : IDesktopHost
     }
 
     public IWindowFrame? FrameOf(Window? window) => window is null ? null : Frame;
+
+    public int ShutDown { get; private set; }
+
+    public void Shutdown() => ShutDown++;
 }
 
 /// <summary>Lo de Android: contesta lo que la prueba diga y apunta lo que se le pide.</summary>

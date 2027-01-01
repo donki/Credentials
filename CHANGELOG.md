@@ -2,6 +2,19 @@
 
 Todas las versiones siguen el esquema de fecha `AAAA.MM.DD.NN` (constitución 11).
 
+## 2027.01.01.00 (2027010100)
+
+### Corregido
+- **Windows: al cerrar la ventana, el programa se quedaba vivo sin ventana** si la lista de
+  autocompletar había salido alguna vez. Gastaba medio núcleo de CPU, mantenía la bóveda en memoria y
+  no contestaba al volver a abrir la aplicación, que arrancaba por duplicado. Causa: la lista es una
+  ventana que se esconde pero no se cerraba, y WinUI no termina el proceso mientras quede alguna.
+  Ahora cerrar la principal (la X o «Salir» de la bandeja) suelta el autocompletar y la tubería de
+  las extensiones y termina el proceso. Reproducido y comprobado con las dos formas de cerrar.
+
+### Interno
+- `global.json` fija el SDK 10.0.300: el 10.0.405 no tiene la carga de trabajo de MAUI.
+
 ## 2026.12.13.00 (2026121300)
 
 ### Cambiado
