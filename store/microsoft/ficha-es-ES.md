@@ -58,7 +58,7 @@ modo claro y oscuro.
 ## Novedades de esta versión
 
 ```
-Corregido: con la aplicación abierta en la bandeja del sistema, la memoria crecía sin parar (más de 12 GB tras varios días); ahora se queda estable.
+Corregido: al cerrar la ventana, el programa podía quedarse en marcha sin ventana, gastando procesador y con la bóveda en memoria. Ahora, al cerrarlo, termina del todo.
 ```
 
 ## Características del producto

@@ -49,7 +49,7 @@ light and dark.
 ## What's new in this version
 
 ```
-Fixed: with the app open in the notification area, memory kept growing (over 12 GB after a few days); it now stays flat.
+Fixed: after closing the window, the program could keep running with no window, using the processor and keeping the vault in memory. Closing it now ends it completely.
 ```
 
 ## Product features
