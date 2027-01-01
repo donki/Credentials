@@ -102,9 +102,11 @@ public static class SettingsRules
     public static string SyncText(int changed, ILocalizationService l) =>
         changed > 0 ? string.Format(l.CurrentCulture, l["SyncDone"], changed) : l["SyncNothing"];
 
-    /// <summary>La palabra que confirma borrar la boveda: «BORRAR» o «DELETE», sin mirar mayusculas ni espacios.</summary>
+    /// <summary>La palabra que confirma borrar la boveda: la de cualquiera de los cinco idiomas, sin mirar mayusculas ni espacios.</summary>
     public static bool IsDeleteWord(string? word) =>
-        word is not null && (word.Trim().Equals("BORRAR", StringComparison.OrdinalIgnoreCase) || word.Trim().Equals("DELETE", StringComparison.OrdinalIgnoreCase));
+        word is not null && DeleteWords.Contains(word.Trim(), StringComparer.OrdinalIgnoreCase);
+
+    internal static readonly string[] DeleteWords = ["BORRAR", "DELETE", "SUPPRIMER", "ELIMINA", "EXCLUIR"];
 
     /// <summary>Nombre del fichero exportado: «sOCCredentials-AAAAMMDD-HHMM.ext».</summary>
     public static string ExportName(DateTime now, string extension) => $"sOCCredentials-{now:yyyyMMdd-HHmm}.{extension}";

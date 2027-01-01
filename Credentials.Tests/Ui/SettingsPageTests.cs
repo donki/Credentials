@@ -44,6 +44,13 @@ public class SettingsPageTests
         Assert.Equal("en", app.Settings.Language);
         Assert.Equal("Settings", page.Title);
         Assert.Same(app.App.Resources["PrimaryButton"], page.Find<Button>("EnglishButton").Style);
+        foreach (var (button, code, title) in new[] { ("FrenchButton", "fr", "Paramètres"), ("ItalianButton", "it", "Impostazioni"), ("PortugueseButton", "pt-BR", "Configurações") })
+        {
+            await page.Click(button);
+            Assert.Equal(code, app.Settings.Language);
+            Assert.Equal(title, page.Title);
+            Assert.Same(app.App.Resources["PrimaryButton"], page.Find<Button>(button).Style);
+        }
         await page.Click("SpanishButton");
         Assert.Equal("es", app.Texts.CurrentLanguage);
     }

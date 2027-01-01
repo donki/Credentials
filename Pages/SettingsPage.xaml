@@ -10,9 +10,12 @@
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Padding="16,12" Spacing="10">
                     <Label x:Name="LanguageTitle" Style="{StaticResource SectionTitle}" />
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                        <Button Grid.Column="0" x:Name="SpanishButton" Text="Español" ImageSource="ic_flag_es.png" ContentLayout="Left,8" FontSize="14" Padding="10,10" Clicked="OnSpanishClicked" />
-                        <Button Grid.Column="1" x:Name="EnglishButton" Text="English" ImageSource="ic_flag_us.png" ContentLayout="Left,8" FontSize="14" Padding="10,10" Clicked="OnEnglishClicked" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                        <Button Grid.Row="0" Grid.Column="0" x:Name="SpanishButton" ClassId="es" Text="Español" ImageSource="ic_flag_es.png" ContentLayout="Left,8" FontSize="14" Padding="10,10" Clicked="OnLanguageClicked" />
+                        <Button Grid.Row="0" Grid.Column="1" x:Name="EnglishButton" ClassId="en" Text="English" ImageSource="ic_flag_us.png" ContentLayout="Left,8" FontSize="14" Padding="10,10" Clicked="OnLanguageClicked" />
+                        <Button Grid.Row="1" Grid.Column="0" x:Name="FrenchButton" ClassId="fr" Text="Français" ImageSource="ic_flag_fr.png" ContentLayout="Left,8" FontSize="14" Padding="10,10" Clicked="OnLanguageClicked" />
+                        <Button Grid.Row="1" Grid.Column="1" x:Name="ItalianButton" ClassId="it" Text="Italiano" ImageSource="ic_flag_it.png" ContentLayout="Left,8" FontSize="14" Padding="10,10" Clicked="OnLanguageClicked" />
+                        <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" x:Name="PortugueseButton" ClassId="pt-BR" Text="Português (Brasil)" ImageSource="ic_flag_br.png" ContentLayout="Left,8" FontSize="14" Padding="10,10" Clicked="OnLanguageClicked" />
                     </Grid>
                     <Label x:Name="LanguageHint" Style="{StaticResource HintText}" HorizontalOptions="Center" />
                 </VerticalStackLayout>

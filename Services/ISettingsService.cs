@@ -3,7 +3,7 @@
 /// <summary>Preferencias del usuario (Preferences del sistema). Nada sensible: eso va en la boveda o en SecureStorage.</summary>
 public interface ISettingsService
 {
-    /// <summary>Codigo de idioma ("es", "en") o vacio para el del sistema.</summary>
+    /// <summary>Codigo de idioma ("es", "en", "fr", "it", "pt-BR") o vacio para el del sistema.</summary>
     string Language { get; set; }
 
     /// <summary>Donde vive la boveda: solo aqui, Google Drive u OneDrive.</summary>

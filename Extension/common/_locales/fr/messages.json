@@ -1,0 +1,126 @@
+{
+ "name": {
+  "message": "sOC Credentials"
+ },
+ "description": {
+  "message": "Remplit noms d'utilisateur, mots de passe et codes depuis votre coffre sOC Credentials, sans serveur, via l'application de votre PC."
+ },
+ "fill": {
+  "message": "Remplir"
+ },
+ "copyUser": {
+  "message": "Copier l'utilisateur"
+ },
+ "copyPass": {
+  "message": "Copier le mot de passe"
+ },
+ "copyTotp": {
+  "message": "Copier le code"
+ },
+ "copied": {
+  "message": "Copié"
+ },
+ "noMatches": {
+  "message": "Aucune entrée pour ce site."
+ },
+ "search": {
+  "message": "Rechercher dans le coffre…"
+ },
+ "locked": {
+  "message": "Le coffre est verrouillé. Déverrouillez-le dans sOC Credentials."
+ },
+ "noHost": {
+  "message": "Impossible de communiquer avec sOC Credentials. Ouvrez-le une fois (il enregistre tout seul le lien avec le navigateur) et réessayez ; si vous venez d'installer une nouvelle version, l'ouvrir suffit."
+ },
+ "generator": {
+  "message": "Générer un mot de passe"
+ },
+ "length": {
+  "message": "Longueur"
+ },
+ "upper": {
+  "message": "Majuscules"
+ },
+ "digits": {
+  "message": "Chiffres"
+ },
+ "symbols": {
+  "message": "Symboles"
+ },
+ "generate": {
+  "message": "Générer"
+ },
+ "useInPage": {
+  "message": "Utiliser dans la page"
+ },
+ "saveQuestion": {
+  "message": "Enregistrer le compte $USER$ dans sOC Credentials pour $SITE$ ?",
+  "placeholders": {
+   "user": {
+    "content": "$1"
+   },
+   "site": {
+    "content": "$2"
+   }
+  }
+ },
+ "updateQuestion": {
+  "message": "Mettre à jour le mot de passe de $USER$ dans sOC Credentials pour $SITE$ ?",
+  "placeholders": {
+   "user": {
+    "content": "$1"
+   },
+   "site": {
+    "content": "$2"
+   }
+  }
+ },
+ "save": {
+  "message": "Enregistrer"
+ },
+ "update": {
+  "message": "Mettre à jour"
+ },
+ "notNow": {
+  "message": "Pas maintenant"
+ },
+ "saved": {
+  "message": "Enregistré dans sOC Credentials"
+ },
+ "contextFill": {
+  "message": "Remplir avec sOC Credentials"
+ },
+ "entries": {
+  "message": "entrées"
+ },
+ "saveTyped": {
+  "message": "Enregistrer la saisie dans sOC Credentials"
+ },
+ "browserPmQuestion": {
+  "message": "Le navigateur enregistre et remplit aussi les mots de passe, et les deux gestionnaires se gênent. Désactiver celui du navigateur et ne garder que sOC Credentials ?"
+ },
+ "browserPmKeep": {
+  "message": "Le garder"
+ },
+ "browserPmDisable": {
+  "message": "Désactiver celui du navigateur"
+ },
+ "browserPmDisabled": {
+  "message": "Le navigateur n'enregistrera plus les mots de passe"
+ },
+ "browserOptions": {
+  "message": "Navigateur"
+ },
+ "browserPmEnabled": {
+  "message": "Le navigateur enregistre et remplit les mots de passe"
+ },
+ "browserPmHint": {
+  "message": "S'il est désactivé, seul sOC Credentials propose d'enregistrer et remplit. Vous pouvez le réactiver à tout moment."
+ },
+ "browserPmEnabledToast": {
+  "message": "Le navigateur enregistrera de nouveau les mots de passe"
+ },
+ "vaultClosed": {
+  "message": "Vous devez ouvrir le coffre dans sOC Credentials"
+ }
+}

@@ -42,14 +42,14 @@ BRING WHAT YOU ALREADY HAVE
   JSON from Aegis or 2FAS; and your Google Authenticator accounts from its export QR.
 • Export the encrypted vault whenever you want.
 
-Password generator to your liking. Free software under the MIT license. In English and Spanish,
-light and dark.
+Password generator to your liking. Free software under the MIT license. In English, Spanish,
+French, Italian and Brazilian Portuguese, light and dark.
 ```
 
 ## What's new in this version
 
 ```
-Fixed: after closing the window, the program could keep running with no window, using the processor and keeping the vault in memory. Closing it now ends it completely.
+New: the app is now also in French, Italian and Brazilian Portuguese, besides Spanish and English. Choose it in Settings.
 ```
 
 ## Product features
@@ -63,7 +63,7 @@ Two-factor QR with the camera; code with countdown
 Password generator and strength meter
 Import from Edge, Firefox, Bitwarden, KeePass, Aegis, 2FAS, Google Authenticator
 The same vault on Android
-Free software, English and Spanish, light and dark
+Free software, in five languages, light and dark
 ```
 
 ## Search terms

@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging;
 namespace Credentials.Services;
 
 /// <inheritdoc cref="ILocalizationService"/>
-public class LocalizationService : ILocalizationService
+public partial class LocalizationService : ILocalizationService
 {
     /// <summary>Nombre visible de la aplicacion: «Credentials» en Android y «sOC Credentials» en Windows y la Store.</summary>
     public static readonly string AppName = OperatingSystem.IsAndroid() ? "Credentials" : "sOC Credentials";
@@ -33,7 +33,7 @@ public class LocalizationService : ILocalizationService
     {
         get
         {
-            var table = _current == "es" ? Spanish : English;
+            var table = TableOf(_current);
             if (table.TryGetValue(key, out var value))
                 return value;
 
@@ -71,12 +71,11 @@ public class LocalizationService : ILocalizationService
     private static string Resolve(string? languageCode)
     {
         if (!string.IsNullOrWhiteSpace(languageCode))
-            return IsSupported(languageCode) ? languageCode : DefaultLanguage;
+            return Supported(languageCode) ?? DefaultLanguage;
 
         try
         {
-            var system = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-            return IsSupported(system) ? system : DefaultLanguage;
+            return Supported(CultureInfo.CurrentUICulture.Name) ?? DefaultLanguage;
         }
         catch (Exception)
         {
@@ -84,7 +83,24 @@ public class LocalizationService : ILocalizationService
         }
     }
 
-    private static bool IsSupported(string code) => code is "es" or "en";
+    /// <summary>Los cinco idiomas del catalogo (constitucion General 7).</summary>
+    public static readonly IReadOnlyList<string> Languages = ["es", "en", "fr", "it", "pt-BR"];
+
+    /// <summary>El idioma del catalogo que corresponde a un codigo («fr-CA» es «fr»; cualquier «pt», «pt-BR»), o null.</summary>
+    internal static string? Supported(string code)
+    {
+        var language = code.Split('-', '_')[0].ToLowerInvariant();
+        return Languages.FirstOrDefault(l => l.Split('-')[0] == language);
+    }
+
+    private static Dictionary<string, string> TableOf(string language) => language switch
+    {
+        "es" => Spanish,
+        "fr" => French,
+        "it" => Italian,
+        "pt-BR" => Portuguese,
+        _ => English,
+    };
 
     private static readonly Dictionary<string, string> English = new()
     {
@@ -163,7 +179,7 @@ public class LocalizationService : ILocalizationService
         ["AboutPrivacy"] = "Privacy",
         ["AboutLicense"] = "License",
         ["AboutLicenseText"] = "This app is free software distributed under the MIT license.",
-        ["EmailSubject"] = "Contact from Uninstaller",
+        ["EmailSubject"] = "Contact from Credentials",
         ["ErrorEmailNotAvailable"] = "No email app is available on this device.",
         ["ErrorEmail"] = "The email app could not be opened",
         ["BrowserNotAvailable"] = "Browser not available",
@@ -486,7 +502,7 @@ public class LocalizationService : ILocalizationService
         ["AboutPrivacy"] = "Privacidad",
         ["AboutLicense"] = "Licencia",
         ["AboutLicenseText"] = "Esta aplicación es software libre distribuido bajo licencia MIT.",
-        ["EmailSubject"] = "Contacto desde Desinstalador",
+        ["EmailSubject"] = "Contacto desde Credentials",
         ["ErrorEmailNotAvailable"] = "No hay ninguna aplicación de correo disponible en este dispositivo.",
         ["ErrorEmail"] = "No se ha podido abrir la aplicación de correo",
         ["BrowserNotAvailable"] = "Navegador no disponible",

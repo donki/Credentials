@@ -572,7 +572,9 @@ public class SettingsAndTextsTests
     [Theory]
     [InlineData("es", "es")]
     [InlineData("en", "en")]
-    [InlineData("fr", "en")]
+    [InlineData("fr", "fr")]
+    [InlineData("pt", "pt-BR")]
+    [InlineData("de", "en")]
     public void Texts_LanguageResolution(string chosen, string expected)
     {
         using var box = Sandbox.Create();

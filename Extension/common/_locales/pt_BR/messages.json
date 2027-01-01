@@ -1,0 +1,126 @@
+{
+ "name": {
+  "message": "sOC Credentials"
+ },
+ "description": {
+  "message": "Preenche usuários, senhas e códigos de dois fatores do seu cofre sOC Credentials, sem servidor: fala com o aplicativo do seu PC."
+ },
+ "fill": {
+  "message": "Preencher"
+ },
+ "copyUser": {
+  "message": "Copiar usuário"
+ },
+ "copyPass": {
+  "message": "Copiar senha"
+ },
+ "copyTotp": {
+  "message": "Copiar código"
+ },
+ "copied": {
+  "message": "Copiado"
+ },
+ "noMatches": {
+  "message": "Nenhuma entrada para este site."
+ },
+ "search": {
+  "message": "Buscar no cofre…"
+ },
+ "locked": {
+  "message": "O cofre está bloqueado. Desbloqueie-o no sOC Credentials."
+ },
+ "noHost": {
+  "message": "Não foi possível falar com o sOC Credentials. Abra-o uma vez (ele registra sozinho a ligação com o navegador) e tente de novo; se você acabou de instalar uma versão nova, basta abri-lo."
+ },
+ "generator": {
+  "message": "Gerar senha"
+ },
+ "length": {
+  "message": "Tamanho"
+ },
+ "upper": {
+  "message": "Maiúsculas"
+ },
+ "digits": {
+  "message": "Números"
+ },
+ "symbols": {
+  "message": "Símbolos"
+ },
+ "generate": {
+  "message": "Gerar"
+ },
+ "useInPage": {
+  "message": "Usar na página"
+ },
+ "saveQuestion": {
+  "message": "Salvar a conta $USER$ no sOC Credentials para $SITE$?",
+  "placeholders": {
+   "user": {
+    "content": "$1"
+   },
+   "site": {
+    "content": "$2"
+   }
+  }
+ },
+ "updateQuestion": {
+  "message": "Atualizar a senha de $USER$ no sOC Credentials para $SITE$?",
+  "placeholders": {
+   "user": {
+    "content": "$1"
+   },
+   "site": {
+    "content": "$2"
+   }
+  }
+ },
+ "save": {
+  "message": "Salvar"
+ },
+ "update": {
+  "message": "Atualizar"
+ },
+ "notNow": {
+  "message": "Agora não"
+ },
+ "saved": {
+  "message": "Salvo no sOC Credentials"
+ },
+ "contextFill": {
+  "message": "Preencher com o sOC Credentials"
+ },
+ "entries": {
+  "message": "entradas"
+ },
+ "saveTyped": {
+  "message": "Salvar no sOC Credentials o que foi digitado"
+ },
+ "browserPmQuestion": {
+  "message": "O navegador também salva e preenche senhas, e os dois gerenciadores se atrapalham. Desativar o do navegador e ficar só com o sOC Credentials?"
+ },
+ "browserPmKeep": {
+  "message": "Manter"
+ },
+ "browserPmDisable": {
+  "message": "Desativar o do navegador"
+ },
+ "browserPmDisabled": {
+  "message": "O navegador não vai mais salvar senhas"
+ },
+ "browserOptions": {
+  "message": "Navegador"
+ },
+ "browserPmEnabled": {
+  "message": "O navegador salva e preenche senhas"
+ },
+ "browserPmHint": {
+  "message": "Quando desativado, só o sOC Credentials oferece salvar e preenche. Você pode reativar quando quiser."
+ },
+ "browserPmEnabledToast": {
+  "message": "O navegador voltará a salvar senhas"
+ },
+ "vaultClosed": {
+  "message": "Você precisa abrir o cofre no sOC Credentials"
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "name": {
+  "message": "sOC Credentials"
+ },
+ "description": {
+  "message": "Compila nomi utente, password e codici dalla tua cassaforte sOC Credentials, senza server: comunica con l'app del tuo PC."
+ },
+ "fill": {
+  "message": "Compila"
+ },
+ "copyUser": {
+  "message": "Copia utente"
+ },
+ "copyPass": {
+  "message": "Copia password"
+ },
+ "copyTotp": {
+  "message": "Copia codice"
+ },
+ "copied": {
+  "message": "Copiato"
+ },
+ "noMatches": {
+  "message": "Nessuna voce per questo sito."
+ },
+ "search": {
+  "message": "Cerca nella cassaforte…"
+ },
+ "locked": {
+  "message": "La cassaforte è bloccata. Sbloccala in sOC Credentials."
+ },
+ "noHost": {
+  "message": "Impossibile comunicare con sOC Credentials. Aprilo una volta (registra da solo il collegamento con il browser) e riprova; se hai appena installato una nuova versione, basta aprirlo."
+ },
+ "generator": {
+  "message": "Genera password"
+ },
+ "length": {
+  "message": "Lunghezza"
+ },
+ "upper": {
+  "message": "Maiuscole"
+ },
+ "digits": {
+  "message": "Cifre"
+ },
+ "symbols": {
+  "message": "Simboli"
+ },
+ "generate": {
+  "message": "Genera"
+ },
+ "useInPage": {
+  "message": "Usa nella pagina"
+ },
+ "saveQuestion": {
+  "message": "Salvare l'account $USER$ in sOC Credentials per $SITE$?",
+  "placeholders": {
+   "user": {
+    "content": "$1"
+   },
+   "site": {
+    "content": "$2"
+   }
+  }
+ },
+ "updateQuestion": {
+  "message": "Aggiornare la password di $USER$ in sOC Credentials per $SITE$?",
+  "placeholders": {
+   "user": {
+    "content": "$1"
+   },
+   "site": {
+    "content": "$2"
+   }
+  }
+ },
+ "save": {
+  "message": "Salva"
+ },
+ "update": {
+  "message": "Aggiorna"
+ },
+ "notNow": {
+  "message": "Non ora"
+ },
+ "saved": {
+  "message": "Salvato in sOC Credentials"
+ },
+ "contextFill": {
+  "message": "Compila con sOC Credentials"
+ },
+ "entries": {
+  "message": "voci"
+ },
+ "saveTyped": {
+  "message": "Salva in sOC Credentials quanto scritto"
+ },
+ "browserPmQuestion": {
+  "message": "Anche il browser salva e compila le password, e i due gestori si ostacolano. Disattivare quello del browser e tenere solo sOC Credentials?"
+ },
+ "browserPmKeep": {
+  "message": "Tienilo"
+ },
+ "browserPmDisable": {
+  "message": "Disattiva quello del browser"
+ },
+ "browserPmDisabled": {
+  "message": "Il browser non salverà più le password"
+ },
+ "browserOptions": {
+  "message": "Browser"
+ },
+ "browserPmEnabled": {
+  "message": "Il browser salva e compila le password"
+ },
+ "browserPmHint": {
+  "message": "Se è disattivato, solo sOC Credentials propone di salvare e compila. Puoi riattivarlo quando vuoi."
+ },
+ "browserPmEnabledToast": {
+  "message": "Il browser salverà di nuovo le password"
+ },
+ "vaultClosed": {
+  "message": "Devi aprire la cassaforte in sOC Credentials"
+ }
+}

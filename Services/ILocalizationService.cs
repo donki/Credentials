@@ -10,7 +10,7 @@ public interface ILocalizationService
     /// <summary>Devuelve el texto de la clave indicada en el idioma activo.</summary>
     string this[string key] { get; }
 
-    /// <summary>Codigo del idioma activo: "es" o "en".</summary>
+    /// <summary>Codigo del idioma activo: "es", "en", "fr", "it" o "pt-BR".</summary>
     string CurrentLanguage { get; }
 
     /// <summary>Cultura activa, para formatear fechas y numeros.</summary>

@@ -47,9 +47,8 @@ public partial class SettingsPage : ContentPage
         Title = _l["SettingsTitle"];
         LanguageTitle.Text = _l["SettingsLanguage"];
         LanguageHint.Text = _l["AboutLanguageHint"];
-        var isSpanish = _l.CurrentLanguage == "es";
-        SpanishButton.Style = LookupStyle(isSpanish ? "PrimaryButton" : "OutlineButton");
-        EnglishButton.Style = LookupStyle(isSpanish ? "OutlineButton" : "PrimaryButton");
+        foreach (var button in new[] { SpanishButton, EnglishButton, FrenchButton, ItalianButton, PortugueseButton })
+            button.Style = LookupStyle(button.ClassId == _l.CurrentLanguage ? "PrimaryButton" : "OutlineButton");
         StorageTitle.Text = _l["StorageTitle"];
         StorageHint.Text = _l["StorageHint"];
         WindowsTitle.Text = _l["WindowsSection"];
@@ -158,9 +157,7 @@ public partial class SettingsPage : ContentPage
 
     // ------------------------------------------------------------------ idioma
 
-    private void OnSpanishClicked(object? sender, EventArgs e) => SetLanguage("es");
-
-    private void OnEnglishClicked(object? sender, EventArgs e) => SetLanguage("en");
+    private void OnLanguageClicked(object? sender, EventArgs e) => SetLanguage(((Button)sender!).ClassId);
 
     private void SetLanguage(string code)
     {

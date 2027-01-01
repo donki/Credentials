@@ -33,7 +33,7 @@ public static class DemoData
             if (store.Exists) await store.UnlockAsync(master); else await store.CreateAsync(master);
             if (demo && store.Data!.Entries.Count == 0)
             {
-                store.Data.Entries.AddRange(Seed(ServiceHelper.GetRequiredService<ILocalizationService>().CurrentLanguage == "en"));
+                store.Data.Entries.AddRange(Seed(ServiceHelper.GetRequiredService<ILocalizationService>().CurrentLanguage != "es"));
                 await store.SaveAsync(upload: false);
             }
             if (!string.IsNullOrEmpty(page))

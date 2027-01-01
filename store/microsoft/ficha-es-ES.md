@@ -51,14 +51,14 @@ TRAE LO QUE YA TIENES
   de Aegis o 2FAS; y las cuentas de Google Authenticator con su QR de exportación.
 • Exporta la bóveda cifrada cuando quieras.
 
-Generador de contraseñas a tu gusto. Software libre bajo licencia MIT. En español y en inglés, con
-modo claro y oscuro.
+Generador de contraseñas a tu gusto. Software libre bajo licencia MIT. En español, inglés, francés,
+italiano y portugués de Brasil, con modo claro y oscuro.
 ```
 
 ## Novedades de esta versión
 
 ```
-Corregido: al cerrar la ventana, el programa podía quedarse en marcha sin ventana, gastando procesador y con la bóveda en memoria. Ahora, al cerrarlo, termina del todo.
+Nuevo: la aplicación está también en francés, italiano y portugués de Brasil, además de en español e inglés. Se elige en Ajustes.
 ```
 
 ## Características del producto
@@ -72,7 +72,7 @@ QR de segundo factor con la cámara; código con cuenta atrás
 Generador de contraseñas y medidor de fortaleza
 Importa de Edge, Firefox, Bitwarden, KeePass, Aegis, 2FAS, Google Authenticator
 La misma bóveda en Android
-Software libre, en español y en inglés, claro y oscuro
+Software libre, en cinco idiomas, claro y oscuro
 ```
 
 ## Palabras clave

@@ -13,22 +13,40 @@ internal static class TextTables
 
     public static readonly Dictionary<string, string> English = Table("English");
     public static readonly Dictionary<string, string> Spanish = Table("Spanish");
+
+    /// <summary>Todas menos la inglesa, que es la de referencia.</summary>
+    public static readonly (string Name, Dictionary<string, string> Table)[] Others =
+        [("es", Spanish), ("fr", Table("French")), ("it", Table("Italian")), ("pt-BR", Table("Portuguese"))];
 }
 
 public partial class TranslationsTests
 {
     [Fact]
-    public void SpanishAndEnglish_HaveTheSameKeys()
+    public void TheFiveLanguages_HaveTheSameKeys()
     {
-        Assert.Empty(TextTables.English.Keys.Except(TextTables.Spanish.Keys));
-        Assert.Empty(TextTables.Spanish.Keys.Except(TextTables.English.Keys));
+        foreach (var (name, table) in TextTables.Others)
+        {
+            Assert.True(TextTables.English.Keys.ToHashSet().SetEquals(table.Keys),
+                $"{name}: {string.Join(", ", TextTables.English.Keys.Except(table.Keys).Concat(table.Keys.Except(TextTables.English.Keys)))}");
+        }
     }
+
+    [Theory]
+    [InlineData("es-MX", "es")]
+    [InlineData("fr-CA", "fr")]
+    [InlineData("it", "it")]
+    [InlineData("pt-PT", "pt-BR")]
+    [InlineData("pt-BR", "pt-BR")]
+    [InlineData("EN_us", "en")]
+    [InlineData("de-DE", null)]
+    public void SystemLanguage_MapsToTheCatalogue(string system, string? expected) =>
+        Assert.Equal(expected, LocalizationService.Supported(system));
 
     [Fact]
     public void NoTextIsEmpty()
     {
         Assert.DoesNotContain(TextTables.English, kv => string.IsNullOrWhiteSpace(kv.Value));
-        Assert.DoesNotContain(TextTables.Spanish, kv => string.IsNullOrWhiteSpace(kv.Value));
+        Assert.All(TextTables.Others, t => Assert.DoesNotContain(t.Table, kv => string.IsNullOrWhiteSpace(kv.Value)));
     }
 
     /// <summary>
@@ -44,7 +62,9 @@ public partial class TranslationsTests
         var englishStart = source.IndexOf("Dictionary<string, string> English", StringComparison.Ordinal);
         Assert.True(englishStart > 0 && spanishStart > englishStart);
 
-        foreach (var block in new[] { source[englishStart..spanishStart], source[spanishStart..] })
+        var others = new[] { "French", "Italian", "Portuguese" }
+            .Select(n => File.ReadAllText(Path.Combine(RepoRoot(), "Services", $"LocalizationService.{n}.cs")));
+        foreach (var block in new[] { source[englishStart..spanishStart], source[spanishStart..] }.Concat(others))
         {
             var keys = Regex.Matches(block, @"^\s*\[""([^""]+)""\]\s*=", RegexOptions.Multiline).Select(m => m.Groups[1].Value).ToList();
             Assert.NotEmpty(keys);
@@ -63,9 +83,10 @@ public partial class TranslationsTests
             string.Join(",", Placeholder().Matches(text.Replace("{{", "").Replace("}}", ""))
                 .Select(m => int.Parse(m.Groups[1].Value)).Distinct().Order());
 
-        var mismatched = TextTables.English.Keys
-            .Where(k => TextTables.Spanish.ContainsKey(k) && Set(TextTables.English[k]) != Set(TextTables.Spanish[k]))
-            .Select(k => $"{k}: en[{Set(TextTables.English[k])}] es[{Set(TextTables.Spanish[k])}]")
+        var mismatched = TextTables.Others
+            .SelectMany(t => TextTables.English.Keys
+                .Where(k => t.Table.ContainsKey(k) && Set(TextTables.English[k]) != Set(t.Table[k]))
+                .Select(k => $"{k}: en[{Set(TextTables.English[k])}] {t.Name}[{Set(t.Table[k])}]"))
             .ToList();
         Assert.Empty(mismatched);
     }

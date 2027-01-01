@@ -2,6 +2,16 @@
 
 Todas las versiones siguen el esquema de fecha `AAAA.MM.DD.NN` (constitución 11).
 
+## 2027.01.01.01 (2027010101)
+
+### Añadido
+- **Tres idiomas más: francés, italiano y portugués de Brasil**, además de español e inglés
+  (constitución General 7). La primera vez se usa el idioma del sistema, si es uno de los cinco; se
+  cambia en Ajustes. También la extensión del navegador y las fichas de las tiendas.
+
+### Corregido
+- El correo de contacto llevaba por asunto «Contacto desde Desinstalador».
+
 ## 2027.01.01.00 (2027010100)
 
 ### Corregido
